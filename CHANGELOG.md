@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Seiten-Editor: Block verlinkt in die Verwaltung (`admin_links`, KLXM Studio `Core\Blocks\AdminLinks`; ältere Kerne ignorieren die Angabe).
+
 ## 0.1.5
 
 - Sicherheit: Unterzeichnen ohne Einladung nur, wenn der Block „AVV abschließen“ auf einer veröffentlichten Seite steht; eigene Begrenzung (3 je Anschluss, 20 je Tag) statt der gemeinsamen Formular-Grenze – die Website lässt sich nicht als Absender für PDFs an fremde Adressen missbrauchen.

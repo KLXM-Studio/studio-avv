@@ -29,7 +29,7 @@ use Klxm\Avv\SiteController;
 return [
     'name' => 'avv',
     'label' => 'AVV – Auftragsverarbeitung zeichnen lassen',
-    'version' => '0.1.5',
+    'version' => '0.1.6',
     'requires' => '>=1.0.0',
     'description' => 'Vereinbarung zur Auftragsverarbeitung (Art. 28 DS-GVO) Schritt für Schritt ausfüllen, elektronisch unterzeichnen und als PDF ablegen; Kunden einladen, neue Fassungen erneut zeichnen lassen.',
     'author' => 'KLXM Crossmedia GmbH and contributors',
@@ -53,6 +53,7 @@ return [
         $x->mailPurpose(Avv::MAIL, 'AVV', 'Einladungen zur Zeichnung und unterzeichnete Vereinbarungen');
         $x->blocks(['avv' => ['label' => __('AVV abschließen'), 'icon' => 'signature', 'group' => 'Formulare',
             'help' => __('Kunden füllen die Vereinbarung zur Auftragsverarbeitung in vier Schritten aus und unterzeichnen – sie erhalten sofort das PDF. Text und Anlagen: Verwaltung → AVV.'),
+            'admin_links' => fn(array $d): array => can(Avv::PERM) ? [['label' => __('AVV-Text und Anlagen'), 'short' => 'AVV', 'href' => url('/admin/avv/vorlage')]] : [],   // Seiten-Editor (Core\Blocks\AdminLinks)
             'fields' => [
                 ['name' => 'title', 'label' => __('Überschrift'), 'type' => 'text', 'max' => 120, 'default' => 'Vereinbarung zur Auftragsverarbeitung abschließen'],
                 ['name' => 'text', 'label' => __('Einleitung (optional)'), 'type' => 'richtext'],
